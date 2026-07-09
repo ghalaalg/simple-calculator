@@ -1,46 +1,143 @@
+import { useState } from "react";
+
+const style = {
+  wrapper: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100vh",
+    backgroundColor: "pink",
+  },
+  calculator: {
+    backgroundColor: "#2b2b2b",
+    padding: "24px",
+    borderRadius: "24px",
+    boxShadow: "0 20px 40px rgba(0,0,0,0.4)",
+  },
+  displayResult: {
+    backgroundColor: "#111",
+    textAlign: "right",
+    color: "#fff",
+    fontSize: "48px",
+    padding: "24px",
+    borderRadius: "16px",
+    marginBottom: "20px",
+    width: "316px",
+    height: "80px",
+    boxSizing: "border-box",
+    fontFamily: "monospace",
+  },
+  actionButtons: {
+    display: "grid",
+    gridAutoRows: "70px",
+    gridTemplateColumns: "repeat(4, 70px)",
+    gap: "16px",
+  },
+  digitButton: {
+    fontSize: "24px",
+    borderRadius: "50%",
+    border: "none",
+    backgroundColor: "#3d3d3d",
+    color: "#fff",
+    cursor: "pointer",
+  },
+  operatorButton: {
+    fontSize: "28px",
+    borderRadius: "50%",
+    border: "none",
+    backgroundColor: "#ff9f0a",
+    color: "#fff",
+    cursor: "pointer",
+  },
+  clearButton: {
+    fontSize: "24px",
+    borderRadius: "50%",
+    border: "none",
+    backgroundColor: "#a5a5a5",
+    color: "#000",
+    cursor: "pointer",
+  },
+} as const;
+
 function Calculator() {
+  const [display, setDisplay] = useState("");
+
   return (
-    <>
-      <div
-        style={{
-          backgroundColor: "grey",
-          textAlign: "right",
-          color: "white",
-          fontSize: "32px",
-          padding: "16px",
-          borderRadius: "8px",
-          marginBottom: "10px",
-          width: "200px",
-        }}
-      >
-        {" "}
-        0{" "}
+    <div style={style.wrapper}>
+      <div style={style.calculator}>
+        <div style={style.displayResult}>{display}</div>
+        <div style={style.actionButtons}>
+          <button
+            style={style.digitButton}
+            onClick={() => setDisplay(display === "0" ? "0" : display + "0")}
+          >
+            0
+          </button>
+          <button
+            style={style.digitButton}
+            onClick={() => setDisplay(display === "0" ? "1" : display + "1")}
+          >
+            1
+          </button>
+          <button
+            style={style.digitButton}
+            onClick={() => setDisplay(display === "0" ? "2" : display + "2")}
+          >
+            2
+          </button>
+          <button
+            style={style.digitButton}
+            onClick={() => setDisplay(display === "0" ? "3" : display + "3")}
+          >
+            3
+          </button>
+          <button
+            style={style.digitButton}
+            onClick={() => setDisplay(display === "0" ? "4" : display + "4")}
+          >
+            4
+          </button>
+          <button
+            style={style.digitButton}
+            onClick={() => setDisplay(display === "0" ? "5" : display + "5")}
+          >
+            5
+          </button>
+          <button
+            style={style.digitButton}
+            onClick={() => setDisplay(display === "0" ? "6" : display + "6")}
+          >
+            6
+          </button>
+          <button
+            style={style.digitButton}
+            onClick={() => setDisplay(display === "0" ? "7" : display + "7")}
+          >
+            7
+          </button>
+          <button
+            style={style.digitButton}
+            onClick={() => setDisplay(display === "0" ? "8" : display + "8")}
+          >
+            8
+          </button>
+          <button
+            style={style.digitButton}
+            onClick={() => setDisplay(display === "0" ? "9" : display + "9")}
+          >
+            9
+          </button>
+          <button style={style.operatorButton}>+</button>
+          <button style={style.operatorButton}>-</button>
+          <button style={style.operatorButton}>*</button>
+          <button style={style.operatorButton}>/</button>
+          <button style={style.operatorButton}>=</button>
+          <button style={style.clearButton} onClick={() => setDisplay("0")}>
+            C
+          </button>
+        </div>
       </div>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(4, 52px)",
-          gap: "8px",
-        }}
-      >
-        <button>0</button>
-        <button>1</button>
-        <button>2</button>
-        <button>3</button>
-        <button>4</button>
-        <button>5</button>
-        <button>6</button>
-        <button>7</button>
-        <button>8</button>
-        <button>9</button>
-        <button>+</button>
-        <button>-</button>
-        <button>*</button>
-        <button>/</button>
-        <button>=</button>
-        <button>C</button>
-      </div>
-    </>
+    </div>
   );
 }
 
