@@ -61,6 +61,35 @@ const style = {
 
 function Calculator() {
   const [display, setDisplay] = useState("");
+  const [firstNumber, setFirstNumber] = useState<number | null>(null);
+  const [operator, setOperator] = useState<string | null>(null);
+
+  const handleOperator = (symbol: string) => {
+    setFirstNumber(Number(display));
+    setOperator(symbol);
+    setDisplay("0");
+  };
+
+  const handleEquals = () => {
+    if (operator === null || firstNumber === null) return;
+
+    const secondNumber = Number(display);
+    let result;
+
+    if (operator === "+") {
+      result = firstNumber + secondNumber;
+    } else if (operator === "-") {
+      result = firstNumber - secondNumber;
+    } else if (operator === "*") {
+      result = firstNumber * secondNumber;
+    } else if (operator === "/") {
+      result = firstNumber / secondNumber;
+    }
+
+    setDisplay(String(result));
+    setFirstNumber(null);
+    setOperator(null);
+  };
 
   return (
     <div style={style.wrapper}>
@@ -127,12 +156,41 @@ function Calculator() {
           >
             9
           </button>
-          <button style={style.operatorButton}>+</button>
-          <button style={style.operatorButton}>-</button>
-          <button style={style.operatorButton}>*</button>
-          <button style={style.operatorButton}>/</button>
-          <button style={style.operatorButton}>=</button>
-          <button style={style.clearButton} onClick={() => setDisplay("0")}>
+          <button
+            style={style.operatorButton}
+            onClick={() => handleOperator("+")}
+          >
+            +
+          </button>
+          <button
+            style={style.operatorButton}
+            onClick={() => handleOperator("-")}
+          >
+            -
+          </button>
+          <button
+            style={style.operatorButton}
+            onClick={() => handleOperator("*")}
+          >
+            *
+          </button>
+          <button
+            style={style.operatorButton}
+            onClick={() => handleOperator("/")}
+          >
+            /
+          </button>
+          <button style={style.operatorButton} onClick={handleEquals}>
+            =
+          </button>
+          <button
+            style={style.clearButton}
+            onClick={() => {
+              setDisplay("0");
+              setFirstNumber(null);
+              setOperator(null);
+            }}
+          >
             C
           </button>
         </div>
