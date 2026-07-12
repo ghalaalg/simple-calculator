@@ -61,29 +61,40 @@ const style = {
 
 function Calculator() {
   const [display, setDisplay] = useState("");
+  console.log("🚀 ~ Calculator ~ display:", display);
   const [firstNumber, setFirstNumber] = useState<number | null>(null);
+  console.log("🚀 ~ Calculator ~ firstNumber:", firstNumber);
+
   const [operator, setOperator] = useState<string | null>(null);
 
   const handleOperator = (symbol: string) => {
     setFirstNumber(Number(display));
     setOperator(symbol);
-    setDisplay("0");
+    console.log("🚀 ~ handleOperator ~ firstNumber:", firstNumber);
+
+    setDisplay(display + symbol);
   };
 
   const handleEquals = () => {
     if (operator === null || firstNumber === null) return;
 
-    const secondNumber = Number(display);
+    const parts = display.split(operator);
+    const secondNumber = Number(parts[1]);
     let result;
 
-    if (operator === "+") {
-      result = firstNumber + secondNumber;
-    } else if (operator === "-") {
-      result = firstNumber - secondNumber;
-    } else if (operator === "*") {
-      result = firstNumber * secondNumber;
-    } else if (operator === "/") {
-      result = firstNumber / secondNumber;
+    switch (operator) {
+      case "+":
+        result = firstNumber + secondNumber;
+        break;
+      case "-":
+        result = firstNumber - secondNumber;
+        break;
+      case "*":
+        result = firstNumber * secondNumber;
+        break;
+      case "/":
+        result = firstNumber / secondNumber;
+        break;
     }
 
     setDisplay(String(result));
