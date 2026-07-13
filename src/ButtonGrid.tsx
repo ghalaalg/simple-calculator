@@ -15,7 +15,7 @@ function ButtonGrid({
 }: {
   display: string;
   setDisplay: (value: string) => void;
-  setFirstNumber: (value: number | null) => VitePreloadErrorEvent;
+  setFirstNumber: (value: number | null) => void;
   setOperator: (value: string | null) => void;
   handleOperator: (symbol: string) => void;
   handleEquals: () => void;

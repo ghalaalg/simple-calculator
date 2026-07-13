@@ -55,9 +55,13 @@ function Calculator() {
   const [operator, setOperator] = useState<string | null>(null);
 
   const handleOperator = (symbol: string) => {
+    if (operator !== null) {
+      setOperator(symbol);
+      setDisplay(firstNumber + symbol);
+      return;
+    }
     setFirstNumber(Number(display));
     setOperator(symbol);
-
     setDisplay(display + symbol);
   };
 
@@ -79,6 +83,12 @@ function Calculator() {
         result = firstNumber * secondNumber;
         break;
       case "/":
+        if (secondNumber === 0) {
+          setDisplay("Error");
+          setFirstNumber(null);
+          setOperator(null);
+          return;
+        }
         result = firstNumber / secondNumber;
         break;
     }
